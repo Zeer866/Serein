@@ -1,0 +1,49 @@
+name: android-foundation
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  push:
+    branches: [android/mobile-port]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-foundation-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  arm64-foundation:
+    name: Android ARM64 portable Rust foundation
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - uses: android-actions/setup-ndk@v3
+        with:
+          ndk-version: 29.0.14206865
+      - name: Install Android Rust target and cargo-ndk
+        run: |
+          rustup toolchain install 1.100.1 --profile minimal
+          rustup target add aarch64-linux-android --toolchain 1.100.1
+          cargo +1.100.1 install cargo-ndk --locked
+      - uses: Swatinem/rust-cache@v2
+        with:
+          cache-on-failure: true
+          workspaces: |
+            . -> target
+      - name: Cross-check portable application crates for Android
+        env:
+          ANDROID_NDK_HOME: ${{ env.ANDROID_NDK_HOME }}
+        run: |
+          cargo +1.100.1 ndk -t arm64-v8a check --locked \
+            -p client-core \
+            -p discord-api \
+            -p discord-gateway \
+            -p ui
