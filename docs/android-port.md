@@ -8,11 +8,11 @@ This document is the implementation checklist and evidence ledger. A feature is 
 
 ## Current status
 
-**Android CI foundation added; there is still no Android application or APK.** `.github/workflows/android.yml` provisions Java, Android SDK/NDK and the pinned Rust Android target on a GitHub-hosted Ubuntu runner, then cross-checks the platform-neutral client/UI crates for arm64-v8a. This is an initial portability gate, not an app build and not evidence of runtime compatibility. Its first run must pass before the dependency split can be treated as established. The existing release workflow and published platform-support statement target Windows, macOS and Linux. The current app package is `apps/desktop`; it is not an Android package.
+**Android foundation is partially separated; there is still no Android application or APK.** The workspace-level `eframe` dependency now enables only portable renderer/font features, while `apps/desktop` opts into its desktop integrations explicitly. This avoids forcing desktop-only eframe features onto a future Android package. `.github/workflows/android.yml` provisions Java, Android SDK/NDK and the pinned Rust Android target, then cross-checks `client-core`, Discord API/gateway, UI and `platform` for arm64-v8a. This is a portability gate only: it does not create an Android entry point, prove runtime compatibility or produce an APK. The existing release workflow and published platform-support statement target Windows, macOS and Linux. The current app package is `apps/desktop`; it is not an Android package.
 
 The workspace currently has desktop-specific assumptions that must be separated before an Android target can build:
 
-- `apps/desktop/Cargo.toml` unconditionally depends on desktop audio, clipboard, windowing, credential, file-dialog and system-font integrations.
+- `apps/desktop/Cargo.toml` still unconditionally depends on desktop audio, clipboard, windowing, credential, file-dialog and system-font integrations. The eframe renderer feature split is complete, but the app dependency graph itself is not yet portable.
 - `crates/platform/Cargo.toml` includes desktop integrations such as global hotkeys, OS keyrings, native file dialogs and platform notification/window facilities. Linux, macOS and Windows implementations are selected with target cfgs, but Android has no equivalent implementation yet.
 - `crates/platform/src/lib.rs` exposes desktop-oriented login, credential, process, tray and window APIs. Android needs explicit implementations or capability-gated alternatives rather than falling through to an unrelated desktop cfg branch.
 - The login handoff currently relies on native desktop webview implementations. Android needs a secure browser/custom-tab handoff with strict redirect/origin validation; it must not scrape credentials or weaken the existing handoff boundary.
@@ -31,9 +31,11 @@ The workspace currently has desktop-specific assumptions that must be separated 
 
 ### A. Android build foundation
 - [ ] Add a dedicated Android app/package and manifest; leave desktop packaging unchanged.
+- [x] Split portable eframe renderer/font features from desktop-only eframe integrations.
 - [x] Add a GitHub Actions ARM64 foundation job that installs Android SDK/NDK and the Rust Android target on a hosted runner.
 - [ ] Pin and document the final Android app build toolchain and packaging tooling.
 - [ ] Resolve target-specific dependencies and native libraries for arm64-v8a.
+- [x] Extend the ARM64 Rust portability check to include the `platform` crate (the result must still be verified after the latest workflow change).
 - [ ] Produce a debug APK from CI and install/launch it on an emulator and physical device.
 - [ ] Add reproducible build instructions and artifact retention.
 
