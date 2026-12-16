@@ -136,7 +136,7 @@ Full details: [Storage Policy](docs/storage-policy.md), [Threat Model](docs/thre
 
 - [Feature Matrix](docs/features.md) · [Architecture](docs/architecture.md) · [Discord Compatibility](docs/discord-compatibility.md)
 - [Authentication](docs/authentication.md) · [User-Solved Invite Verification](docs/invite-verification.md) · [Storage Policy](docs/storage-policy.md)
-- [Platform Support](docs/platform-support.md) · [Performance Findings](docs/performance.md) · [Voice](docs/voice.md) · [Design](docs/design.md)
+- [Platform Support](docs/platform-support.md) · [Android Port Plan](docs/android-port.md) · [Performance Findings](docs/performance.md) · [Voice](docs/voice.md) · [Design](docs/design.md)
 - [Threat Model](docs/threat-model.md) · [Security Policy](SECURITY.md)
 - Extensions and themes: [Community Extensions](docs/extensions.md) · [SDK Overview](docs/extension-sdk-overview.md) · [SDK Reference](docs/extension-sdk-reference.md) · [SDK Actions](docs/extension-sdk-actions.md) · [SDK Troubleshooting](docs/extension-sdk-troubleshooting.md) · [First-Plugin Tutorial](examples/extensions/README.md) · [Catalog](extensions/README.md) · [Catalog Plugins](extensions/plugins/README.md) · [Theme API](docs/theme-api.md) · [Extension SDK Creator Wiki](https://github.com/ViceVerse-cz/Serein/wiki)
 - Packaging: [Linux](packaging/linux/README.md) · [Flatpak](packaging/flatpak/README.md) · [Signed Repositories](packaging/repositories/README.md) · [AUR](packaging/aur/README.md) · [Nix](packaging/nix/README.md) · [Windows](packaging/windows/README.md) · [macOS](packaging/macos/README.md)
