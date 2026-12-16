@@ -47,4 +47,5 @@ jobs:
             -p client-core \
             -p discord-api \
             -p discord-gateway \
-            -p ui
+            -p ui \
+            -p platform
