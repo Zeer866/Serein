@@ -25,9 +25,10 @@ jobs:
           distribution: temurin
           java-version: '17'
       - uses: android-actions/setup-android@v3
-      - uses: android-actions/setup-ndk@v3
-        with:
-          ndk-version: 29.0.14206865
+      - name: Install pinned Android NDK
+        run: |
+          sdkmanager --install "ndk;29.0.14206865"
+          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/29.0.14206865" >> "$GITHUB_ENV"
       - name: Install Android Rust target and cargo-ndk
         run: |
           rustup toolchain install 1.100.1 --profile minimal
