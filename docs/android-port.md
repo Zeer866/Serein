@@ -8,7 +8,7 @@ This document is the implementation checklist and evidence ledger. A feature is 
 
 ## Current status
 
-**Discovery / port foundation only. There is no Android application or APK yet.** The existing release workflow and published platform-support statement target Windows, macOS and Linux. The current app package is `apps/desktop`; it is not an Android package.
+**Android CI foundation added; there is still no Android application or APK.** `.github/workflows/android.yml` provisions Java, Android SDK/NDK and the pinned Rust Android target on a GitHub-hosted Ubuntu runner, then cross-checks the platform-neutral client/UI crates for arm64-v8a. This is an initial portability gate, not an app build and not evidence of runtime compatibility. Its first run must pass before the dependency split can be treated as established. The existing release workflow and published platform-support statement target Windows, macOS and Linux. The current app package is `apps/desktop`; it is not an Android package.
 
 The workspace currently has desktop-specific assumptions that must be separated before an Android target can build:
 
@@ -31,7 +31,8 @@ The workspace currently has desktop-specific assumptions that must be separated 
 
 ### A. Android build foundation
 - [ ] Add a dedicated Android app/package and manifest; leave desktop packaging unchanged.
-- [ ] Pin and document Android SDK, NDK, Rust target and build tooling.
+- [x] Add a GitHub Actions ARM64 foundation job that installs Android SDK/NDK and the Rust Android target on a hosted runner.
+- [ ] Pin and document the final Android app build toolchain and packaging tooling.
 - [ ] Resolve target-specific dependencies and native libraries for arm64-v8a.
 - [ ] Produce a debug APK from CI and install/launch it on an emulator and physical device.
 - [ ] Add reproducible build instructions and artifact retention.
