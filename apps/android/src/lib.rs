@@ -6,7 +6,7 @@
 use android_activity::AndroidApp;
 use eframe::{egui, NativeOptions};
 
-#[no_mangle]
+#[unsafe(no_mangle)]
 fn android_main(app: AndroidApp) {
     let options = NativeOptions {
         android_app: Some(app),
