@@ -35,4 +35,4 @@ debuggable = true
 [package.metadata.android.application.activity]
 orientation = "unspecified"
 launch_mode = "singleTop"
-config_changes = ["orientation", "screenSize", "keyboardHidden", "keyboard", "navigation", "screenLayout", "uiMode"]
+config_changes = "orientation|screenSize|keyboardHidden|keyboard|navigation|screenLayout|uiMode"
