@@ -1,0 +1,44 @@
+[package]
+name = "serein-android"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+android-activity = { version = "0.6", features = ["native-activity"] }
+eframe = { workspace = true, features = ["android-native-activity"] }
+ui.workspace = true
+client-core.workspace = true
+discord-api.workspace = true
+discord-gateway.workspace = true
+model.workspace = true
+tokio.workspace = true
+
+[lints]
+workspace = true
+
+[package.metadata.android]
+package = "com.serein.client"
+label = "Serein"
+build_targets = ["aarch64-linux-android"]
+
+[package.metadata.android.sdk]
+min_sdk_version = 26
+target_sdk_version = 35
+
+[package.metadata.android.application]
+debuggable = true
+
+[package.metadata.android.application.activity]
+orientation = "unspecified"
+launch_mode = "singleTop"
+config_changes = "orientation|screenSize|keyboardHidden|keyboard|navigation|screenLayout|uiMode"
+
+[[package.metadata.android.uses_permission]]
+name = "android.permission.INTERNET"
+
+[[package.metadata.android.uses_permission]]
+name = "android.permission.ACCESS_NETWORK_STATE"
