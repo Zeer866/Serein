@@ -70,3 +70,20 @@ Android is complete only when the release artifact installs and launches on the 
 ## Platform and policy notes
 
 Serein is an unofficial third-party Discord client. The upstream README warns that using a normal Discord user account through unofficial clients may violate Discord's Terms of Service and risks account termination. Android work must not add credential extraction, CAPTCHA/challenge bypass, or other authentication circumvention. Review the upstream authentication and compatibility documentation before enabling live account use.
+
+## Android application package (bring-up)
+
+The repository now includes `apps/android`, a separate Rust `cdylib` using
+Android `NativeActivity` through `android-activity` and eframe's Android
+backend. It is registered in the Cargo workspace and has cargo-apk metadata for
+an ARM64 APK, including network permissions.
+
+The package currently launches a diagnostic bring-up screen. It deliberately
+does not claim to be a usable Discord client: authentication, session persistence,
+the desktop command/event adapter replacement, touch-first navigation, Android
+credential storage, notifications, uploads, media permissions and voice routing
+are still outstanding.
+
+The Android workflow now attempts to package and upload an ARM64 APK after its
+portable-crate cross-check. A successful artifact is not proof of Discord account
+interoperability or feature parity; both require device-level validation.
