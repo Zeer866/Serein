@@ -49,3 +49,13 @@ jobs:
             -p discord-gateway \
             -p ui \
             -p platform
+      - name: Install cargo-apk
+        run: cargo +1.100.1 install cargo-apk --locked
+      - name: Build Android APK
+        run: cargo +1.100.1 apk build -p serein-android --release --target aarch64-linux-android
+      - name: Upload Android APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: serein-android-arm64-apk
+          path: target/release/apk/*.apk
+          if-no-files-found: error
