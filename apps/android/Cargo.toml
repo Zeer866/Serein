@@ -36,3 +36,9 @@ debuggable = true
 orientation = "unspecified"
 launch_mode = "singleTop"
 config_changes = "orientation|screenSize|keyboardHidden|keyboard|navigation|screenLayout|uiMode"
+
+[[package.metadata.android.uses_permission]]
+name = "android.permission.INTERNET"
+
+[[package.metadata.android.uses_permission]]
+name = "android.permission.ACCESS_NETWORK_STATE"
