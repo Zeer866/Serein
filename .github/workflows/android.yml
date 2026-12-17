@@ -41,6 +41,8 @@ jobs:
           cache-on-failure: true
           workspaces: |
             . -> target
+      - name: Resolve workspace lockfile for Android target
+        run: cargo +1.100.1 generate-lockfile
       - name: Cross-check portable application crates for Android
         run: |
           cargo +1.100.1 ndk -t arm64-v8a check --locked \
